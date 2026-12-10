@@ -1,0 +1,9 @@
+{
+  "LessonDurationMinutes": 90,
+  "ShortLessonDurationMinutes": 60,
+  "BreakMinutes": 10,
+  "LongBreakMinutes": 50,
+  "ShortBreakMinutes": 5,
+  "MaxLessonsPerDay": 6,
+  "DayStartTime": "8:30"
+}
