@@ -1,4 +1,4 @@
-﻿namespace AutoSchedulerMVC.Models
+﻿namespace AutoSchedulerMVC.Models.Enums
 {
     public enum Entities
     {

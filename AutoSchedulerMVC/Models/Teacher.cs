@@ -10,5 +10,6 @@
         public int NumberMaxLessonsWeek { get; set; }
 
         public ICollection<TeacherSubject> TeacherSubjects = new List<TeacherSubject>();
+        public ICollection<ScheduleEntry> ScheduleEntries { get; set; } = new List<ScheduleEntry>();
     }
 }

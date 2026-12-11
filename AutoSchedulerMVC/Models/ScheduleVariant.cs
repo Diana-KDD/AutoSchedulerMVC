@@ -7,5 +7,7 @@
         public int Fitness { get; set; }
         public DateTime AtCreate { get; set; }
         public bool IsChosen { get; set; }
+        public ICollection<Conflict> Conflicts { get; set; } = new List<Conflict>();
+        public ICollection<ScheduleEntry> ScheduleEntries { get; set; } = new List<ScheduleEntry>();
     }
 }

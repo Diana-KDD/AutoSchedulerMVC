@@ -1,4 +1,6 @@
-﻿namespace AutoSchedulerMVC.Models
+﻿using AutoSchedulerMVC.Models.Enums;
+
+namespace AutoSchedulerMVC.Models
 {
     public class Curriculum
     {
@@ -7,7 +9,7 @@
         public int SpecialtyId { get; set; }
         public int SubjectId { get; set; }
         public int HoursPerWeek { get; set; }
-        public int HalfYear { get; set; }
+        public HalfYearType HalfYear { get; set; }
 
         public Course Course { get; set; }
         public Specialty Specialty { get; set; }

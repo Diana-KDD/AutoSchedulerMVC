@@ -10,5 +10,6 @@
 
         public Course Course { get; set; }
         public Specialty Specialty { get; set; }
+        public ICollection<ScheduleEntry> ScheduleEntries { get; set; } = new List<ScheduleEntry>();
     }
 }

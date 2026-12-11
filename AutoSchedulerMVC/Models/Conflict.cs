@@ -1,4 +1,6 @@
-﻿namespace AutoSchedulerMVC.Models
+﻿using AutoSchedulerMVC.Models.Enums;
+
+namespace AutoSchedulerMVC.Models
 {
     public class Conflict
     {
