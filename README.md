@@ -1,5 +1,646 @@
 # Auto-Scheduler
 
+### API
+
+(тестировалось через Swagger)
+
+##### Specialty - Специальность
+
+Модель
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| Name | string | Название специальности|
+
+GET **/api/Specialties** (Возвращает список всех специальностей)
+
+- Пример ответа (200 OK):
+
+```
+[
+  {
+    "id": 1,
+    "name": "Разработка ПО"
+  },
+  {
+    "id": 2,
+    "name": "Дизайн"
+  }
+]
+```
+
+GET **/api/Specialties/{id}** (Возвращает специальность по id)
+
+- Пример ответа (200 OK):
+
+```
+{
+  "id": 1,
+  "name": "Разработка ПО"
+}
+```
+
+- Пример ответа (404 ERROR):
+
+```
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+  "title": "Not Found",
+  "status": 404,
+  "traceId": "00-af119ff5da749190e0a1de8e4c030fab-58789f7e29ff2af9-00"
+}
+```
+
+POST **/api/Specialties** (Создание новой специальности)
+
+- Пример ответа (201 OK):
+
+```
+{
+  "id": 8,
+  "name": "Маркетинг"
+}
+```
+
+- Пример ответа (400 ERROR):
+
+```
+{
+  "message": "Специальность с этим названием уже существует"
+}
+```
+
+PUT **/api/Specialties/{id}** (Изменяет существующую специальности)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+DELETE **/api/Specialties/{id}** (Удаляет существующую специальность)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+- Пример ответа (404 ERROR):
+
+```
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+  "title": "Not Found",
+  "status": 404,
+  "traceId": "00-4e042a676b9c55101deea899360afe34-b1ac8f98ea5391c1-00"
+}
+```
+
+##### Course - Курс
+
+Модель
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| Number | int | Номер курса |
+
+GET **/api/Courses** (Возвращает список всех курсов)
+
+- Пример ответа (200 OK):
+
+```
+[
+  {
+    "id": 1,
+    "number": 1
+  }
+]
+```
+
+GET **/api/Courses/{id}** (Возвращает курс по id)
+
+- Пример ответа (200 OK):
+
+```
+{
+  "id": 1,
+  "number": 1
+}
+```
+
+- Пример ответа (404 ERROR):
+
+```
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+  "title": "Not Found",
+  "status": 404,
+  "traceId": "00-e70d1a2808d9b7c5e4b63d089bf8c310-13b9ba1205f8c9de-00"
+}
+```
+
+POST **/api/Courses** (Создает новый курс)
+
+- Пример ответа (201 OK):
+
+```
+{
+  "id": 3,
+  "number": 2
+}
+```
+
+PUT **/api/Courses/{id}** (Изменяет существующий курс)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+- Пример ответа (400 ERROR):
+
+```
+{
+  "message": "Курс с таким номером уже существует"
+}
+```
+
+DELETE **/api/Courses/{id}** (Удаляет существующий курс)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+##### Group - Учебная группа
+
+Модель для получения всех групп
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| Name | string | Название группы |
+| StudentNumber | int | Количество студентов |
+| Course | int | Номер курса |
+| Specialty | string | Название специальности |
+
+Модель для остальных запросов
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| Name | string | Название группы |
+| StudentNumber | int | Количество студентов |
+| CourseId | int | id курса группы |
+| SpecialtyId | int | id специальности группы |
+
+GET **/api/Groups** (Возвращает список всех групп)
+
+- Пример ответа (200 OK):
+
+```
+[
+  {
+    "id": 1,
+    "course": 1,
+    "specialty": "Дизайн",
+    "name": "RPO-1-1",
+    "studentNumber": 21
+  },
+  {
+    "id": 3,
+    "course": 1,
+    "specialty": "Разработка ПО",
+    "name": "YY",
+    "studentNumber": 10
+  }
+]
+```
+
+GET **/api/Groups/{id}** (Возвращает группу по id)
+
+- Пример ответа (200 OK):
+
+```
+{
+  "id": 3,
+  "courseId": 1,
+  "specialtyId": 1,
+  "name": "YY",
+  "studentNumber": 10
+}
+```
+
+POST **/api/Groups** (Создает новую группу)
+
+- Пример ответа (201 OK):
+
+```
+{
+  "id": 3,
+  "courseId": 1,
+  "specialtyId": 1,
+  "name": "YY",
+  "studentNumber": 10
+}
+```
+
+- Пример ответа (400 ERROR):
+
+```
+{
+  "message": "Курс или специальность не были найдены"
+}
+```
+
+PUT **/api/Groups/{id}** (Изменяет существующую группу)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+DELETE **/api/Groups/{id}** (Удаляет существующую группу)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+##### Subject - Предмет
+
+Модель для получения всех предметов
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| Name | string | Название предмета |
+| TotalHours | int | Количество часов на предмет |
+| PreviousSubject | string | Название предыдущего предмета |
+
+Модель для остальных запросов
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| Name | string | Название предмета |
+| TotalHours | int | Количество часов на предмет |
+| PreviousSubjectId | int | id предыдущего предмета |
+
+GET **/api/Subjects** (Возвращает список всех предметов)
+
+- Пример ответа (200 OK):
+
+```
+[
+  {
+    "id": 1,
+    "name": "Предмет-1",
+    "totalHours": 10,
+    "previousSubject": ""
+  },
+  {
+    "id": 2,
+    "name": "Предмет-2",
+    "totalHours": 30,
+    "previousSubject": "Предмет-1"
+  }
+]
+```
+
+GET **/api/Subjects/{id}** (Возвращает предмет по id)
+
+- Пример ответа (200 OK):
+
+```
+{
+  "id": 3,
+  "name": "Предмет-7",
+  "totalHours": 30,
+  "previousSubjectId": null
+}
+```
+
+POST **/api/Subjects** (Создает новый предмет)
+
+- Пример ответа (201 OK):
+
+```
+{
+  "id": 6,
+  "name": "Основы основ",
+  "totalHours": 10,
+  "previousSubjectId": 0
+}
+```
+
+- Пример ответа (400 ERROR):
+
+```
+{
+  "message": "Количество всех часов не может быть меньше или равно 0"
+}
+```
+
+PUT **/api/Subjects/{id}** (Изменяет существующий предмет)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+DELETE **/api/Subjects/{id}** (Удаляет существующий предмет)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+##### Curriculum - Учебный план
+
+Модель для получения всех планов
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| Specialty | string | Название специальности |
+| Course | int | Номер курса |
+| Subject | string | Название предмета |
+| HoursPerWeek | int | Количество часов на предмет в неделю |
+| HalfYear | int | Полугодие |
+
+Модель для остальных запросов
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| SpecialtyId | int | id специальности |
+| CourseId | int | id курса |
+| SubjectId | int | id предмета |
+| HoursPerWeek | int | Количество часов на предмет в неделю |
+| HalfYear | int | Полугодие |
+
+GET **/api/Curriiculums** (Возвращает список всех планов)
+
+- Пример ответа (200 OK):
+
+```
+[
+  {
+    "id": 5,
+    "course": 1,
+    "specialty": "Разработка ПО",
+    "subject": "Предмет-7",
+    "hoursPerWeek": 4,
+    "halfYear": 0
+  }
+]
+
+```
+
+GET **/api/Curriiculums/{id}** (Возвращает предмет по id)
+
+- Пример ответа (200 OK):
+
+```
+{
+  "id": 5,
+  "courseId": 1,
+  "specialtyId": 1,
+  "subjectId": 3,
+  "hoursPerWeek": 4,
+  "halfYear": 0
+}
+```
+
+POST **/api/Curriiculums** (Создает новый предмет)
+
+- Пример ответа (201 OK):
+
+```
+{
+  "id": 5,
+  "courseId": 1,
+  "specialtyId": 1,
+  "subjectId": 3,
+  "hoursPerWeek": 4,
+  "halfYear": 0
+}
+
+```
+
+PUT **/api/Curriiculums/{id}** (Изменяет существующий план)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+DELETE **/api/Curriiculums/{id}** (Удаляет существующий план)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+##### Teacher - Преподаватель
+
+Модель для получения всех планов
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| LastName | string | фамилия |
+| FirstName | string | имя |
+| MiddleName | string | отчество |
+| NumberMinLessonsWeek | int | минимальное количество часов в неделю |
+| NumberMaxLessonsWeek | int | максимальное количество часов в неделю |
+| subjects | List<SubjectDTO> | список предметов |
+
+Модель для остальных запросов
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | Первичный ключ|
+| LastName | string | фамилия |
+| FirstName | string | имя |
+| MiddleName | string | отчество |
+| NumberMinLessonsWeek | int | минимальное количество часов в неделю |
+| NumberMaxLessonsWeek | int | максимальное количество часов в неделю |
+
+Модель для работы с предметами
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| TeacherId | int | id преподавателя|
+| SubjectId | int | id предмета |
+
+GET **/api/Teachers** (Возвращает список всех преподавателей)
+
+- Пример ответа (200 OK):
+
+```
+[
+  {
+    "id": 1,
+    "firstName": "Иван",
+    "lastName": "Иванов",
+    "middleName": "Иванович",
+    "numberMinLessonsWeek": 10,
+    "numberMaxLessonsWeek": 20,
+    "subjects": [
+      {
+        "id": 3,
+        "name": "Предмет-7",
+        "totalHours": 30,
+        "previousSubjectId": null
+      },
+      {
+        "id": 4,
+        "name": "Предмет-4",
+        "totalHours": 30,
+        "previousSubjectId": 2
+      },
+      {
+        "id": 6,
+        "name": "string",
+        "totalHours": 10,
+        "previousSubjectId": null
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "firstName": "Кирилл",
+    "lastName": "Иванов",
+    "middleName": "Петрович",
+    "numberMinLessonsWeek": 7,
+    "numberMaxLessonsWeek": 13,
+    "subjects": []
+  }
+]
+
+```
+
+GET **/api/Teachers/{id}** (Возвращает преподавателя по id)
+
+- Пример ответа (200 OK):
+
+```
+{
+  "id": 2,
+  "firstName": "Кирилл",
+  "lastName": "Иванов",
+  "middleName": "Иванович",
+  "numberMinLessonsWeek": 10,
+  "numberMaxLessonsWeek": 13
+}
+
+```
+
+POST **/api/Teachers** (Создает нового преподавателя)
+
+- Пример ответа (201 OK):
+
+```
+{
+  "id": 1,
+  "firstName": "Иван",
+  "lastName": "Иванов",
+  "middleName": "Иванович",
+  "numberMinLessonsWeek": 10,
+  "numberMaxLessonsWeek": 20
+}
+
+```
+
+- Пример ответа (400 ERROR):
+
+```
+{
+  "message": "Максимальное количество уроков не может быть меньше минимального количества"
+}
+
+```
+
+PUT **/api/Teachers/{id}** (Изменяет существующего преподавателя)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+DELETE **/api/Teachers/{id}** (Удаляет существующего преподавателя)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
+GET **/api/Teachers/{id}/Subjects** (Возвращает список предметов)
+
+- Пример ответа (200 OK):
+
+```
+[
+  {
+    "id": 2,
+    "name": "Предмет-2",
+    "totalHours": 30,
+    "previousSubjectId": null
+  },
+  {
+    "id": 3,
+    "name": "Предмет-7",
+    "totalHours": 30,
+    "previousSubjectId": null
+  }...
+]
+
+```
+
+POST **/api/Teachers/{id}/Subject/{id}** (Создает новую связь преподавателя и предмета)
+
+- Пример ответа (201 OK):
+
+```
+{
+  "teacherId": 1,
+  "subjectId": 2
+}
+
+```
+
+- Пример ответа (400 ERROR):
+
+```
+{
+  "message": "Связь уже существует"
+}
+
+```
+
+POST **/api/Teachers/{id}/Subjects** (Создает новую связь преподавателя и списка предметов)
+
+- Пример ответа (201 OK):
+
+```
+{
+  "message": "Success"
+}
+
+```
+
+DELETE **/api/Teachers/{id}/Subject/{id}** (удаляет связь преподавателя и предмета)
+
+- Пример ответа (204 OK):
+
+```
+
+```
+
 ### Модели БД
 
 ##### Specialty - Специальность
