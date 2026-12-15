@@ -23,8 +23,9 @@ public class CurriculumsController : ControllerBase
         return await _context.Curriculums.Select(c => new CurriculumGetDTO()
         {
             Id = c.Id,
-            HoursPerWeek = c.HoursPerWeek,
-            HalfYear = (int)c.HalfYear,
+            HoursAkademPerWeek = c.HoursAkademPerWeek,
+            HalfYear = c.HalfYear,
+            Part = c.Part,
             Specialty = c.Specialty != null ? c.Specialty.Name : "",
             Course = c.Course != null ? c.Course.Number : null,
             Subject = c.Subject != null ? c.Subject.Name : ""
@@ -47,8 +48,9 @@ public class CurriculumsController : ControllerBase
             SpecialtyId = curriculum.SpecialtyId,
             CourseId = curriculum.CourseId,
             SubjectId = curriculum.SubjectId,
-            HoursPerWeek = curriculum.HoursPerWeek,
-            HalfYear = (int)curriculum.HalfYear
+            HoursAkademPerWeek = curriculum.HoursAkademPerWeek,
+            HalfYear = curriculum.HalfYear,
+            Part = curriculum.Part
         };
     }
 
@@ -72,17 +74,21 @@ public class CurriculumsController : ControllerBase
         {
             return NotFound();
         }
-        if(curriculumdto.HoursPerWeek <= 0)
+        if(curriculumdto.HoursAkademPerWeek <= 0)
         {
-            return BadRequest(new { message = "Количество часов в неделю не может быть меньше или равно 0" });
+            return BadRequest(new { message = "Количество академических часов в неделю на предмет не может быть меньше или равно 0" });
         }
         if (await CurriculumDTOExists(curriculumdto, id))
         {
             return BadRequest(new { message = "Такой план уже существует" });
         }
-        if(curriculumdto.HalfYear != 0 && curriculumdto.HalfYear != 1)
+        if(curriculumdto.HalfYear != 1 && curriculumdto.HalfYear != 2)
         {
             return BadRequest(new { message = "Такого полугодия нет" });
+        }
+        if (curriculumdto.Part != 1 && curriculumdto.Part != 2)
+        {
+            return BadRequest(new { message = "Такой части нет" });
         }
 
         c.SpecialtyId = curriculumdto.SpecialtyId;
@@ -91,8 +97,9 @@ public class CurriculumsController : ControllerBase
         c.Course = course;
         c.SubjectId = curriculumdto.SubjectId;
         c.Subject = subject;
-        c.HoursPerWeek = curriculumdto.HoursPerWeek;
-        c.HalfYear = curriculumdto.HalfYear == 0? HalfYearType.First:HalfYearType.Second;
+        c.HoursAkademPerWeek = curriculumdto.HoursAkademPerWeek;
+        c.HalfYear = curriculumdto.HalfYear;
+        c.Part = curriculumdto.Part;
 
         try
         {
@@ -129,17 +136,21 @@ public class CurriculumsController : ControllerBase
         {
             return NotFound();
         }
-        if (curriculumdto.HoursPerWeek <= 0)
+        if (curriculumdto.HoursAkademPerWeek <= 0)
         {
-            return BadRequest(new { message = "Количество часов в неделю не может быть меньше или равно 0" });
+            return BadRequest(new { message = "Количество академических часов в неделю на предмет не может быть меньше или равно 0" });
         }
         if (CurriculumDTOExists(curriculumdto))
         {
             return BadRequest(new { message = "Такой план уже существует" });
         }
-        if (curriculumdto.HalfYear != 0 && curriculumdto.HalfYear != 1)
+        if (curriculumdto.HalfYear != 1 && curriculumdto.HalfYear != 2)
         {
             return BadRequest(new { message = "Такого полугодия нет" });
+        }
+        if (curriculumdto.Part != 1 && curriculumdto.Part != 2)
+        {
+            return BadRequest(new { message = "Такой части нет" });
         }
 
         Curriculum curriculum = new Curriculum()
@@ -150,8 +161,9 @@ public class CurriculumsController : ControllerBase
             Course = course,
             SubjectId = curriculumdto.SubjectId,
             Subject = subject,
-            HoursPerWeek = curriculumdto.HoursPerWeek,
-            HalfYear = curriculumdto.HalfYear == 0 ? HalfYearType.First : HalfYearType.Second
+            HoursAkademPerWeek = curriculumdto.HoursAkademPerWeek,
+            HalfYear = curriculumdto.HalfYear,
+            Part = curriculumdto.Part
         };
         _context.Curriculums.Add(curriculum);
         await _context.SaveChangesAsync();

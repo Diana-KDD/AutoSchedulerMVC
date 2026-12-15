@@ -13,10 +13,10 @@ namespace AutoSchedulerMVC.Models.Configuration
                 builder.Property(t => t.LastName).HasMaxLength(50).IsRequired();
                 builder.Property(t => t.FirstName).HasMaxLength(50).IsRequired();
                 builder.Property(t => t.MiddleName).HasMaxLength(50);
-                builder.Property(t => t.NumberMinLessonsWeek).IsRequired();
-                builder.Property(t => t.NumberMaxLessonsWeek).IsRequired();
-                builder.ToTable(t => t.HasCheckConstraint("CH_NumberMinLessonsWeek_Teacher", "NumberMinLessonsWeek>0"));
-                builder.ToTable(t => t.HasCheckConstraint("CH_NumberMaxLessonsWeek_Teacher", "NumberMaxLessonsWeek > NumberMinLessonsWeek"));
+                builder.Property(t => t.HoursAkademMinInWeek).IsRequired();
+                builder.Property(t => t.HoursAkademMaxInWeek).IsRequired();
+                builder.ToTable(t => t.HasCheckConstraint("CH_HoursAkademMinInWeek_Teacher", "HoursAkademMinInWeek>0"));
+                builder.ToTable(t => t.HasCheckConstraint("CH_HoursAkademMaxInWeek_Teacher", "HoursAkademMaxInWeek > HoursAkademMinInWeek"));
             }
         }
     }

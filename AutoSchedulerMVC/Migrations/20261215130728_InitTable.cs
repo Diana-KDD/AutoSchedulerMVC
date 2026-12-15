@@ -112,14 +112,14 @@ namespace AutoSchedulerMVC.Migrations
                     FirstName = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
                     LastName = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
                     MiddleName = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
-                    NumberMinLessonsWeek = table.Column<int>(type: "INTEGER", nullable: false),
-                    NumberMaxLessonsWeek = table.Column<int>(type: "INTEGER", nullable: false)
+                    HoursAkademMinInWeek = table.Column<int>(type: "INTEGER", nullable: false),
+                    HoursAkademMaxInWeek = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Teachers", x => x.Id);
-                    table.CheckConstraint("CH_NumberMaxLessonsWeek_Teacher", "NumberMaxLessonsWeek > NumberMinLessonsWeek");
-                    table.CheckConstraint("CH_NumberMinLessonsWeek_Teacher", "NumberMinLessonsWeek>0");
+                    table.CheckConstraint("CH_HoursAkademMaxInWeek_Teacher", "HoursAkademMaxInWeek > HoursAkademMinInWeek");
+                    table.CheckConstraint("CH_HoursAkademMinInWeek_Teacher", "HoursAkademMinInWeek>0");
                 });
 
             migrationBuilder.CreateTable(
@@ -205,13 +205,14 @@ namespace AutoSchedulerMVC.Migrations
                     CourseId = table.Column<int>(type: "INTEGER", nullable: false),
                     SpecialtyId = table.Column<int>(type: "INTEGER", nullable: false),
                     SubjectId = table.Column<int>(type: "INTEGER", nullable: false),
-                    HoursPerWeek = table.Column<int>(type: "INTEGER", nullable: false),
-                    HalfYear = table.Column<int>(type: "INTEGER", nullable: false)
+                    HoursAkademPerWeek = table.Column<int>(type: "INTEGER", nullable: false),
+                    HalfYear = table.Column<int>(type: "INTEGER", nullable: false),
+                    Part = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Curriculums", x => x.Id);
-                    table.CheckConstraint("HC_HoursPerWeek_Curriculum", "HoursPerWeek>0");
+                    table.CheckConstraint("HC_HoursAkademPerWeek_Curriculum", "HoursAkademPerWeek>0");
                     table.ForeignKey(
                         name: "FK_Curriculums_Courses_CourseId",
                         column: x => x.CourseId,

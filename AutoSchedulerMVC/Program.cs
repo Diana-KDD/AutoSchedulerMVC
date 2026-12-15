@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-Console.WriteLine(connectionString);
 builder.Services.AddDbContext<DbContextScheduler>(op => op.UseSqlite(connectionString));
 
 builder.Services.AddControllersWithViews();

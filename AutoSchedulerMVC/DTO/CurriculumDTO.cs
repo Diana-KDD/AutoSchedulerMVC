@@ -13,8 +13,10 @@ namespace AutoSchedulerMVC.DTO
         [Required]
         public int SubjectId { get; set; }
         [Required]
-        public int HoursPerWeek { get; set; }
+        public int HoursAkademPerWeek { get; set; }
         [Required]
         public int HalfYear { get; set; }
+        [Required]
+        public int Part { get; set; }
     }
 }

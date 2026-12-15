@@ -8,8 +8,9 @@ namespace AutoSchedulerMVC.Models
         public int CourseId { get; set; }
         public int SpecialtyId { get; set; }
         public int SubjectId { get; set; }
-        public int HoursPerWeek { get; set; }
-        public HalfYearType HalfYear { get; set; }
+        public int HoursAkademPerWeek { get; set; }
+        public int HalfYear { get; set; }
+        public int Part { get; set; }
 
         public Course Course { get; set; }
         public Specialty Specialty { get; set; }

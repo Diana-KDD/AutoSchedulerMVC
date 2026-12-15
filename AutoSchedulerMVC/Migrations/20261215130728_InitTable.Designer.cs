@@ -11,14 +11,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AutoSchedulerMVC.Migrations
 {
     [DbContext(typeof(DbContextScheduler))]
-    [Migration("20261211175947_InitTable")]
+    [Migration("20261215130728_InitTable")]
     partial class InitTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.0");
+            modelBuilder.HasAnnotation("ProductVersion", "9.0.23");
 
             modelBuilder.Entity("AutoSchedulerMVC.Models.Auditory", b =>
                 {
@@ -109,7 +109,10 @@ namespace AutoSchedulerMVC.Migrations
                     b.Property<int>("HalfYear")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("HoursPerWeek")
+                    b.Property<int>("HoursAkademPerWeek")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Part")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("SpecialtyId")
@@ -128,7 +131,7 @@ namespace AutoSchedulerMVC.Migrations
 
                     b.ToTable("Curriculums", t =>
                         {
-                            t.HasCheckConstraint("HC_HoursPerWeek_Curriculum", "HoursPerWeek>0");
+                            t.HasCheckConstraint("HC_HoursAkademPerWeek_Curriculum", "HoursAkademPerWeek>0");
                         });
                 });
 
@@ -337,6 +340,12 @@ namespace AutoSchedulerMVC.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("HoursAkademMaxInWeek")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("HoursAkademMinInWeek")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -347,19 +356,13 @@ namespace AutoSchedulerMVC.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("NumberMaxLessonsWeek")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("NumberMinLessonsWeek")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("Id");
 
                     b.ToTable("Teachers", t =>
                         {
-                            t.HasCheckConstraint("CH_NumberMaxLessonsWeek_Teacher", "NumberMaxLessonsWeek > NumberMinLessonsWeek");
+                            t.HasCheckConstraint("CH_HoursAkademMaxInWeek_Teacher", "HoursAkademMaxInWeek > HoursAkademMinInWeek");
 
-                            t.HasCheckConstraint("CH_NumberMinLessonsWeek_Teacher", "NumberMinLessonsWeek>0");
+                            t.HasCheckConstraint("CH_HoursAkademMinInWeek_Teacher", "HoursAkademMinInWeek>0");
                         });
                 });
 

@@ -24,8 +24,8 @@ public class TeachersController : ControllerBase
             LastName = t.LastName,
             FirstName = t.FirstName,
             MiddleName = t.MiddleName,
-            NumberMinLessonsWeek = t.NumberMinLessonsWeek,
-            NumberMaxLessonsWeek = t.NumberMaxLessonsWeek,
+            HoursAkademMinInWeek = t.HoursAkademMinInWeek,
+            HoursAkademMaxInWeek = t.HoursAkademMaxInWeek,
         }).ToListAsync();
 
         foreach(var teacher in teachers)
@@ -61,8 +61,8 @@ public class TeachersController : ControllerBase
             LastName = teacher.LastName,
             FirstName = teacher.FirstName,
             MiddleName = teacher.MiddleName,
-            NumberMinLessonsWeek = teacher.NumberMinLessonsWeek,
-            NumberMaxLessonsWeek = teacher.NumberMaxLessonsWeek,
+            HoursAkademMinInWeek = teacher.HoursAkademMinInWeek,
+            HoursAkademMaxInWeek = teacher.HoursAkademMaxInWeek,
         };
     }
 
@@ -79,20 +79,20 @@ public class TeachersController : ControllerBase
         {
             return BadRequest(new { message = "Этот предмет не был найдена" });
         }
-        if(teacherdto.NumberMinLessonsWeek <= 0)
+        if(teacherdto.HoursAkademMinInWeek <= 0)
         {
-            return BadRequest(new { message = "Минимальное количество уроков не может быть меньше или равно 0" });
+            return BadRequest(new { message = "Минимальное количество академических часов не может быть меньше или равно 0" });
         }
-        if (teacherdto.NumberMaxLessonsWeek < teacherdto.NumberMinLessonsWeek)
+        if (teacherdto.HoursAkademMaxInWeek < teacherdto.HoursAkademMinInWeek)
         {
-            return BadRequest(new { message = "Максимальное количество уроков не может быть меньше минимального количества" });
+            return BadRequest(new { message = "Максимальное количество академических часов не может быть меньше минимального количества" });
         }
 
         teacherUpdate.LastName = teacherdto.LastName;
         teacherUpdate.FirstName = teacherdto.FirstName;
         teacherUpdate.MiddleName = teacherdto.MiddleName;
-        teacherUpdate.NumberMinLessonsWeek = teacherdto.NumberMinLessonsWeek;
-        teacherUpdate.NumberMaxLessonsWeek = teacherdto.NumberMaxLessonsWeek;
+        teacherUpdate.HoursAkademMinInWeek = teacherdto.HoursAkademMinInWeek;
+        teacherUpdate.HoursAkademMaxInWeek = teacherdto.HoursAkademMaxInWeek;
 
         try
         {
@@ -122,13 +122,13 @@ public class TeachersController : ControllerBase
             return BadRequest(new { message = "Модель невалидна" });
         }
 
-        if (teacherdto.NumberMinLessonsWeek <= 0)
+        if (teacherdto.HoursAkademMinInWeek <= 0)
         {
-            return BadRequest(new { message = "Минимальное количество уроков не может быть меньше или равно 0" });
+            return BadRequest(new { message = "Минимальное количество академических часов не может быть меньше или равно 0" });
         }
-        if (teacherdto.NumberMaxLessonsWeek < teacherdto.NumberMinLessonsWeek)
+        if (teacherdto.HoursAkademMaxInWeek < teacherdto.HoursAkademMinInWeek)
         {
-            return BadRequest(new { message = "Максимальное количество уроков не может быть меньше минимального количества" });
+            return BadRequest(new { message = "Максимальное количество академических часов не может быть меньше минимального количества" });
         }
 
         Teacher teacher = new()
@@ -136,8 +136,8 @@ public class TeachersController : ControllerBase
             LastName = teacherdto.LastName,
             FirstName = teacherdto.FirstName,
             MiddleName = teacherdto.MiddleName,
-            NumberMinLessonsWeek = teacherdto.NumberMinLessonsWeek,
-            NumberMaxLessonsWeek = teacherdto.NumberMaxLessonsWeek
+            HoursAkademMinInWeek = teacherdto.HoursAkademMinInWeek,
+            HoursAkademMaxInWeek = teacherdto.HoursAkademMaxInWeek
         };
 
         _context.Teachers.Add(teacher);

@@ -9,9 +9,10 @@ namespace AutoSchedulerMVC.Models.Configuration
         {
             builder.HasKey(c => c.Id);
             builder.Property(c => c.Id).ValueGeneratedOnAdd();
-            builder.Property(c => c.HoursPerWeek).IsRequired();
+            builder.Property(c => c.HoursAkademPerWeek).IsRequired();
             builder.Property(c => c.HalfYear).IsRequired();
-            builder.ToTable(t => t.HasCheckConstraint("HC_HoursPerWeek_Curriculum", "HoursPerWeek>0"));
+            builder.Property(c => c.Part).IsRequired();
+            builder.ToTable(t => t.HasCheckConstraint("HC_HoursAkademPerWeek_Curriculum", "HoursAkademPerWeek>0"));
 
             builder.HasOne(c => c.Specialty).WithMany(s => s.Curriculums)
                 .HasForeignKey(c => c.SpecialtyId)

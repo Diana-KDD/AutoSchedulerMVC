@@ -368,8 +368,9 @@ DELETE **/api/Subjects/{id}** (Удаляет существующий пред�
 | Specialty | string | Название специальности |
 | Course | int | Номер курса |
 | Subject | string | Название предмета |
-| HoursPerWeek | int | Количество часов на предмет в неделю |
+| HoursAkademPerWeek | int | Количество часов на предмет в неделю |
 | HalfYear | int | Полугодие |
+| Part | int | Часть полугодия |
 
 Модель для остальных запросов
 | Атрибут | Тип | Описание |
@@ -378,8 +379,9 @@ DELETE **/api/Subjects/{id}** (Удаляет существующий пред�
 | SpecialtyId | int | id специальности |
 | CourseId | int | id курса |
 | SubjectId | int | id предмета |
-| HoursPerWeek | int | Количество часов на предмет в неделю |
+| HoursAkademPerWeek | int | Количество часов на предмет в неделю |
 | HalfYear | int | Полугодие |
+| Part | int | Часть полугодия |
 
 GET **/api/Curriiculums** (Возвращает список всех планов)
 
@@ -392,8 +394,9 @@ GET **/api/Curriiculums** (Возвращает список всех плано
     "course": 1,
     "specialty": "Разработка ПО",
     "subject": "Предмет-7",
-    "hoursPerWeek": 4,
-    "halfYear": 0
+    "hoursAkademPerWeek": 4,
+    "halfYear": 2,
+    "part": 2
   }
 ]
 
@@ -409,8 +412,9 @@ GET **/api/Curriiculums/{id}** (Возвращает предмет по id)
   "courseId": 1,
   "specialtyId": 1,
   "subjectId": 3,
-  "hoursPerWeek": 4,
-  "halfYear": 0
+  "hoursAkademPerWeek": 4,
+  "halfYear": 2,
+  "part": 1
 }
 ```
 
@@ -424,8 +428,9 @@ POST **/api/Curriiculums** (Создает новый предмет)
   "courseId": 1,
   "specialtyId": 1,
   "subjectId": 3,
-  "hoursPerWeek": 4,
-  "halfYear": 0
+  "hoursAkademPerWeek": 4,
+  "halfYear": 1,
+  "part": 2
 }
 
 ```
@@ -455,8 +460,8 @@ DELETE **/api/Curriiculums/{id}** (Удаляет существующий пл�
 | LastName | string | фамилия |
 | FirstName | string | имя |
 | MiddleName | string | отчество |
-| NumberMinLessonsWeek | int | минимальное количество часов в неделю |
-| NumberMaxLessonsWeek | int | максимальное количество часов в неделю |
+| HoursAkademMinInWeek | int | минимальное количество часов в неделю |
+| HoursAkademMaxInWeek | int | максимальное количество часов в неделю |
 | subjects | List<SubjectDTO> | список предметов |
 
 Модель для остальных запросов
@@ -466,8 +471,8 @@ DELETE **/api/Curriiculums/{id}** (Удаляет существующий пл�
 | LastName | string | фамилия |
 | FirstName | string | имя |
 | MiddleName | string | отчество |
-| NumberMinLessonsWeek | int | минимальное количество часов в неделю |
-| NumberMaxLessonsWeek | int | максимальное количество часов в неделю |
+| HoursAkademMinInWeek | int | минимальное количество часов в неделю |
+| HoursAkademMaxInWeek | int | максимальное количество часов в неделю |
 
 Модель для работы с предметами
 | Атрибут | Тип | Описание |
@@ -486,8 +491,8 @@ GET **/api/Teachers** (Возвращает список всех препода
     "firstName": "Иван",
     "lastName": "Иванов",
     "middleName": "Иванович",
-    "numberMinLessonsWeek": 10,
-    "numberMaxLessonsWeek": 20,
+    "hoursAkademMinInWeek": 10,
+    "hoursAkademMaxInWeek": 20,
     "subjects": [
       {
         "id": 3,
@@ -514,8 +519,8 @@ GET **/api/Teachers** (Возвращает список всех препода
     "firstName": "Кирилл",
     "lastName": "Иванов",
     "middleName": "Петрович",
-    "numberMinLessonsWeek": 7,
-    "numberMaxLessonsWeek": 13,
+    "hoursAkademMinInWeek": 7,
+    "hoursAkademMaxInWeek": 13,
     "subjects": []
   }
 ]
@@ -532,8 +537,8 @@ GET **/api/Teachers/{id}** (Возвращает преподавателя по
   "firstName": "Кирилл",
   "lastName": "Иванов",
   "middleName": "Иванович",
-  "numberMinLessonsWeek": 10,
-  "numberMaxLessonsWeek": 13
+  "hoursAkademMinInWeek": 10,
+  "hoursAkademMaxInWeek": 13
 }
 
 ```
@@ -548,8 +553,8 @@ POST **/api/Teachers** (Создает нового преподавателя)
   "firstName": "Иван",
   "lastName": "Иванов",
   "middleName": "Иванович",
-  "numberMinLessonsWeek": 10,
-  "numberMaxLessonsWeek": 20
+  "hoursAkademMinInWeek": 10,
+  "hoursAkademMaxInWeek": 20
 }
 
 ```
@@ -685,25 +690,26 @@ DELETE **/api/Teachers/{id}/Subject/{id}** (удаляет связь препо
 
 ##### Curriculum - Учебный план
 
-| Атрибут      | Тип           | Описание                                                                                |
-| ------------ | ------------- | --------------------------------------------------------------------------------------- |
-| Id           | INTEGER       | Первичный ключ. Подключен автоинкремент                                                 |
-| CourseId     | INTEGER       | Внешний ключ с курсом. Не должен быть пустым. Каскадное удаление                        |
-| SpecialtyId  | INTEGER       | Внешний ключ со специальностью. Не должен быть пустым. Каскадное удаление               |
-| SubjectId    | INTEGER       | Внешний ключ с предметом. Не должен быть пустым. Каскадное удаление                     |
-| HoursPerWeek | INTEGER       | Количество часов в неделю. Не должно быть пустым. Не должно быть <= 0                   |
-| HalfYear     | Enum(INTEGER) | Полугодие. На выбор два варианта First - первое, Second - второе. Не должно быть пустым |
+| Атрибут            | Тип     | Описание                                                                  |
+| ------------------ | ------- | ------------------------------------------------------------------------- |
+| Id                 | INTEGER | Первичный ключ. Подключен автоинкремент                                   |
+| CourseId           | INTEGER | Внешний ключ с курсом. Не должен быть пустым. Каскадное удаление          |
+| SpecialtyId        | INTEGER | Внешний ключ со специальностью. Не должен быть пустым. Каскадное удаление |
+| SubjectId          | INTEGER | Внешний ключ с предметом. Не должен быть пустым. Каскадное удаление       |
+| HoursAkademPerWeek | INTEGER | Количество часов в неделю. Не должно быть пустым. Не должно быть <= 0     |
+| HalfYear           | INTEGER | Полугодие. Допускает только два значения 1 и 2                            |
+| Part               | INTEGER | Часть от полугодия. Допускает только два значения 1 и 2                   |
 
 ##### Teacher - Преподаватель
 
-| Атрибут              | Тип     | Описание                                                                                              |
-| -------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Id                   | INTEGER | Первичный ключ. Подключен автоинкремент                                                               |
-| LastName             | TEXT    | Фамилия. Не должно быть пустым. Ограничение по длине - 50 символов                                    |
-| FirstName            | TEXT    | Имя. Не должно быть пустым. Ограничение по длине - 50 символов                                        |
-| MiddleName           | TEXT    | Отчество. Может быть пустым. Ограничение по длине - 50 символов                                       |
-| NumberMinLessonsWeek | INTEGER | Минимальное количество часов в неделю. Не должно быть пустым. Не должно быть <= 0                     |
-| NumberMaxLessonsWeek | INTEGER | Максимальное количество часов в неделю. Не должно быть пустым. Не должно быть <= NumberMinLessonsWeek |
+| Атрибут              | Тип     | Описание                                                                                                            |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| Id                   | INTEGER | Первичный ключ. Подключен автоинкремент                                                                             |
+| LastName             | TEXT    | Фамилия. Не должно быть пустым. Ограничение по длине - 50 символов                                                  |
+| FirstName            | TEXT    | Имя. Не должно быть пустым. Ограничение по длине - 50 символов                                                      |
+| MiddleName           | TEXT    | Отчество. Может быть пустым. Ограничение по длине - 50 символов                                                     |
+| HoursAkademMinInWeek | INTEGER | Минимальное количество академических часов в неделю. Не должно быть пустым. Не должно быть <= 0                     |
+| HoursAkademMaxInWeek | INTEGER | Максимальное количество академических часов в неделю. Не должно быть пустым. Не должно быть <= HoursAkademMinInWeek |
 
 ##### TeacherSubject - Предметы преподавателей
 
