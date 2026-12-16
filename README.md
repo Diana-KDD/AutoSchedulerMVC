@@ -646,6 +646,154 @@ DELETE **/api/Teachers/{id}/Subject/{id}** (удаляет связь препо
 
 ```
 
+##### Generation - Генерация
+
+POST **/api/Generation/stage1/start-generation** (Запускает генерацию первого этапа)
+
+Модель
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| taskId | string | Ключ задачи|
+| message | string | Сообщение |
+
+- Пример ответа (202 OK):
+
+```
+{
+  "taskId": "1f1ee774-45e9-485e-8003-96d2b4fcc780",
+  "message": "Генерация запущена"
+}
+```
+
+GET **/api/Generation/stage1/generation-status/{taskId}** (Возвращает текущий статус задачи)
+
+Модель
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| status | string | Название статуса|
+| progress | int | Процент готовности |
+| result | obj | Готовый результат |
+| error | string | Описание ошибки |
+
+При успешной генерации возвращается объект со списком data:[] и результатот (фитнес) fitness: X
+
+Модель объекта в data
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Teacher | obj | Преподаватель|
+| Subject | obj | Предмет |
+| Group | obj | Группа |
+| HalfYear | int | Номер семестра |
+| Part | int | Номер части семестра (1-ая часть = 1-8 неделя, 2-ая часть равна = 9-16) |
+
+Модель Teacher
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | id Преподавателя|
+| LastName | string | Фамилия |
+| FirstName | string | Имя |
+| MiddleName | string | Отчество |
+
+Модель Subject и Group
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| Id | int | id Предмета/Группы|
+| Name | string | Название |
+
+- Пример ответа (200 OK):
+
+```
+{
+  "status": "Running",
+  "progress": 20,
+  "result": null,
+  "error": null
+}
+```
+
+- Пример ответа (200 OK):
+
+```
+{
+  "status": "Cancelled",
+  "progress": 40,
+  "result": null,
+  "error": null
+}
+```
+
+- Пример ответа (200 OK):
+
+```
+{
+  {
+  "status": "Completed",
+  "progress": 100,
+  "result": {
+    "message": "Генерация завершена",
+    "result": {
+      "data": [
+        {
+          "teacher": {
+            "id": 7,
+            "firstName": "Сергей",
+            "lastName": "Белов",
+            "middleName": "Александрович"
+          },
+          "subject": {
+            "id": 9,
+            "name": "HTML и CSS"
+          },
+          "group": {
+            "id": 1,
+            "name": "RPO-1-1"
+          },
+          "halfYear": 2,
+          "part": 1
+        },
+        {
+          "teacher": {
+            "id": 7,
+            "firstName": "Сергей",
+            "lastName": "Белов",
+            "middleName": "Александрович"
+          },
+          "subject": {
+            "id": 9,
+            "name": "HTML и CSS"
+          },
+          "group": {
+            "id": 2,
+            "name": "RPO-1-2"
+          },
+          "halfYear": 2,
+          "part": 1
+        }...
+      ],
+      "fitness": -3800
+    },
+    "timestamp": "2026-12-16T22:09:38.7706284Z"
+  },
+  "error": null
+}
+}
+```
+
+POST **/api/Generation/stage1/cancel/{taskId}** (Запускает генерацию первого этапа)
+
+Модель
+| Атрибут | Тип | Описание |
+| --- | --- | --- |
+| message | string | Сообщение |
+
+- Пример ответа (202 OK):
+
+```
+{
+  "message": "Генерация отменена"
+}
+```
+
 ### Модели БД
 
 ##### Specialty - Специальность
