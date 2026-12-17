@@ -1,9 +1,11 @@
 using AutoSchedulerMVC.Data;
 using AutoSchedulerMVC.DTO;
 using AutoSchedulerMVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
+[Authorize(Roles = "Admin")]
 [Route("api/[controller]")]
 [ApiController]
 public class GroupsController : ControllerBase

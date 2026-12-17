@@ -1,9 +1,11 @@
+using AutoSchedulerMVC.Data;
+using AutoSchedulerMVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using AutoSchedulerMVC.Models;
-using AutoSchedulerMVC.Data;
 using System.Threading.Tasks;
 
+[Authorize(Roles = "Admin")]
 [Route("api/[controller]")]
 [ApiController]
 public class SpecialtiesController : ControllerBase

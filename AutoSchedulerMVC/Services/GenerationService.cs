@@ -36,6 +36,11 @@ namespace AutoSchedulerMVC.Services
             try
             {
                 data = await _dataLoader.LoadAsync(ct);
+                if (!_dataLoader.TablesNoEmpty(data))
+                {
+                    _stateStore.SetFailed(taskId, "Есть пустые таблицы. Не хватает данных для генерации");
+                    return;
+                }
                 FitnessCalculatorGroupsOfTeachers fitnessCalculator = new(data);
                 GeneticOperatorsGroupsOfTeachers geneticOperators = new(data);
                 IndividualFactoryGroupsOfTeachers individualFactory = new(data);

@@ -1,11 +1,12 @@
 ﻿using AutoSchedulerMVC.Models;
 using AutoSchedulerMVC.Models.Configuration;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System.Diagnostics.Metrics;
 
 namespace AutoSchedulerMVC.Data
 {
-    public class DbContextScheduler:DbContext
+    public class DbContextScheduler:IdentityDbContext<IdentityUser>
     {
         public DbSet<Specialty> Specialties { get; set; } = null!;
         public DbSet<Course> Courses { get; set; } = null!;
@@ -34,6 +35,7 @@ namespace AutoSchedulerMVC.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfiguration(new SpecialtyConfiguration());
             modelBuilder.ApplyConfiguration(new CourseConfiguration());
             modelBuilder.ApplyConfiguration(new GroupConfiguration());
