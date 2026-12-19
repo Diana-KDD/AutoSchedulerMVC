@@ -226,7 +226,7 @@ public class TeachersController : ControllerBase
 
     // POST: api/Teacher/5/Subjects
     [HttpPost("{teacherId}/Subjects")]
-    public async Task<ActionResult<TeacherSubjectDTO>> PostTeacherSubjects(int? teacherId, List<SubjectDTO> subjects)
+    public async Task<ActionResult<TeacherSubjectDTO>> PostTeacherSubjects(int? teacherId, List<int> subjects)
     {
         if (teacherId == null || subjects == null || subjects.Count <= 0)
         {
@@ -237,18 +237,18 @@ public class TeachersController : ControllerBase
         List<TeacherSubject> teacherSubjects = new List<TeacherSubject>();
         foreach(var item in subjects)
         {
-            Subject? subject = await _context.Subjects.FindAsync(item.Id);
+            Subject? subject = await _context.Subjects.FindAsync(item);
             if (teacher == null || subject == null)
             {
                 return NotFound();
             }
-            if(!_context.TeacherSubjects.Any(ts=>ts.TeacherId == teacherId && ts.SubjectId == item.Id))
+            if(!_context.TeacherSubjects.Any(ts=>ts.TeacherId == teacherId && ts.SubjectId == item))
             {
                 teacherSubjects.Add(new TeacherSubject
                 {
                     TeacherId = (int)teacherId,
                     Teacher = teacher,
-                    SubjectId = (int)item.Id,
+                    SubjectId = (int)item,
                     Subject = subject
                 });
             }

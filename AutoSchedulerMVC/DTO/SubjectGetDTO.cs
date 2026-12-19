@@ -8,5 +8,6 @@ namespace AutoSchedulerMVC.DTO
         public string Name { get; set; } = null!;
         public int TotalHours { get; set; }
         public string? PreviousSubject { get; set; }
+        public List<EquipmentDTO> equipments { get; set; } = new();
     }
 }

@@ -27,6 +27,16 @@ public class SubjectsController : ControllerBase
             TotalHours = s.TotalHours,
             PreviousSubject = s.PreviousSubject != null ? s.PreviousSubject.Name : ""
         }).ToListAsync();
+        foreach (var subject in subjects)
+        {
+            var eq = await _context.SubjectEquipments.Where(ae => ae.SubjectId == subject.Id)
+                .Select(se => new EquipmentDTO()
+                {
+                    Id = se.Equipment.Id,
+                    Name = se.Equipment.Name
+                }).ToListAsync();
+            subject.equipments.AddRange(eq);
+        }
         return subjects;
     }
 
@@ -176,5 +186,113 @@ public class SubjectsController : ControllerBase
         if (s is not null && s.Id == id)
             return false;
         return true;
+    }
+
+    // GET: api/Subject/5/Equipments
+    [HttpGet("{subjectId}/Equipments")]
+    public async Task<ActionResult<IEnumerable<EquipmentDTO>>> GetSubjectEquipments(int? subjectId)
+    {
+        if (subjectId is null)
+        {
+            return BadRequest(new { message = "Предмет не был получен" });
+        }
+
+        return await _context.SubjectEquipments
+            .Where(ae => ae.SubjectId == subjectId)
+            .Select(ae => new EquipmentDTO()
+            {
+                Id = ae.Equipment.Id,
+                Name = ae.Equipment.Name
+            }).ToListAsync();
+    }
+
+    // POST: api/Subject/5/Equipments/3
+    [HttpPost("{subjectId}/Equipment/{equipmentId}")]
+    public async Task<ActionResult<SubjectEquipmentsDTO>> PostSubjectEquipment(int? subjectId, int? equipmentId)
+    {
+        if (subjectId == null || equipmentId == null)
+        {
+            return BadRequest(new { message = "Предмет или оборудование не были получены" });
+        }
+
+        Subject? subject = await _context.Subjects.FindAsync(subjectId);
+        Equipment? equipment = await _context.Equipments.FindAsync(equipmentId);
+
+        if (subject == null || equipment == null)
+        {
+            return BadRequest(new { message = "Предмет или оборудование не были найдены" });
+        }
+        if (_context.SubjectEquipments.Any(ae => ae.SubjectId == subjectId && ae.EquipmentId == equipmentId))
+        {
+            return BadRequest(new { message = "Связь уже существует" });
+        }
+
+        _context.SubjectEquipments.Add(new SubjectEquipments
+        {
+            SubjectId = (int)subjectId,
+            Subject = subject,
+            EquipmentId = (int)equipmentId,
+            Equipment = equipment
+        });
+        await _context.SaveChangesAsync();
+        return CreatedAtAction("GetSubjectEquipments", new { id = new { subjectId, equipmentId } },
+            new SubjectEquipmentsDTO() { SubjectId = (int)subjectId, EquipmentId = (int)equipmentId });
+    }
+
+    // POST: api/Subject/5/Equipments
+    [HttpPost("{subjectId}/Equipments")]
+    public async Task<ActionResult<SubjectEquipmentsDTO>> PostSubjectEquipments(int? subjectId, List<int> equipments)
+    {
+        if (subjectId == null || equipments == null || equipments.Count <= 0)
+        {
+            return BadRequest(new { message = "Предмет или оборудования не были получены" });
+        }
+
+        Subject? subject = await _context.Subjects.FindAsync(subjectId);
+        List<SubjectEquipments> subjectEquipments = new List<SubjectEquipments>();
+        foreach (var item in equipments)
+        {
+            Equipment? equipment = await _context.Equipments.FindAsync(item);
+            if (subject == null || equipment == null)
+            {
+                return NotFound();
+            }
+            if (!_context.SubjectEquipments.Any(se => se.SubjectId == subjectId && se.EquipmentId == item))
+            {
+                subjectEquipments.Add(new SubjectEquipments
+                {
+                    SubjectId = (int)subjectId,
+                    Subject = subject,
+                    EquipmentId = (int)item,
+                    Equipment = equipment
+                });
+            }
+        }
+
+        await _context.SubjectEquipments.AddRangeAsync(subjectEquipments);
+        await _context.SaveChangesAsync();
+        return CreatedAtAction("GetSubjectEquipments", new { id = subjectId }, new { message = "Success" });
+    }
+
+    // DELETE: api/Subject/5/Equipments/3
+    [HttpDelete("{subjectId}/Equipment/{equipmentId}")]
+    public async Task<ActionResult<TeacherSubjectDTO>> DeleteSubjectEquipment(int? subjectId, int? equipmentId)
+    {
+        if (subjectId == null || equipmentId == null)
+        {
+            return BadRequest(new { message = "Предмет или оборудование не были получены" });
+        }
+
+        SubjectEquipments? subjectEquipments = await _context.SubjectEquipments
+            .FirstOrDefaultAsync(se => se.SubjectId == subjectId && se.EquipmentId == equipmentId);
+
+        if (subjectEquipments == null)
+        {
+            return NotFound();
+        }
+
+        _context.Remove(subjectEquipments);
+        await _context.SaveChangesAsync();
+        return NoContent();
     }
 }
